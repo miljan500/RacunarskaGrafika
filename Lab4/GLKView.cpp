@@ -30,14 +30,19 @@ BEGIN_MESSAGE_MAP(CIND_19745View, CView)
 	ON_WM_SIZE()
 	ON_WM_DESTROY()
 	ON_WM_ERASEBKGND()
+	ON_WM_LBUTTONDOWN()
+	ON_WM_LBUTTONUP()
+	ON_WM_MOUSEMOVE()
+	ON_WM_MOUSEWHEEL()
+	ON_WM_KEYDOWN()
 END_MESSAGE_MAP()
 
 // CGLKView construction/destruction
 
 CIND_19745View::CIND_19745View()
 {
-	// TODO: add construction code here
-
+	activeRotation = false;
+	angle = 5.0;
 }
 
 CIND_19745View::~CIND_19745View()
@@ -154,4 +159,64 @@ void CIND_19745View::OnInitialUpdate()
 	CDC* pDC = GetDC();
 	m_glRenderer.PrepareScene(pDC);
 	ReleaseDC(pDC);
+}
+
+void CIND_19745View::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	activeRotation = true;
+	lastCursorPosition = point;
+
+	CView::OnLButtonDown(nFlags, point);
+}
+
+void CIND_19745View::OnLButtonUp(UINT nFlags, CPoint point)
+{
+	activeRotation = false;
+
+	CView::OnLButtonUp(nFlags, point);
+}
+
+void CIND_19745View::OnMouseMove(UINT nFlags, CPoint point)
+{
+	if (activeRotation)
+	{
+		double sensitivity = 0.5;
+
+		int dx = point.x - lastCursorPosition.x;
+		int dy = point.y - lastCursorPosition.y;
+
+		m_glRenderer.RotateView(dx * sensitivity, dy * sensitivity);
+
+		lastCursorPosition = point;
+		Invalidate();
+	}
+
+	CView::OnMouseMove(nFlags, point);
+}
+
+BOOL CIND_19745View::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
+{
+	double zoomSensitivity = 1.0;
+
+	if (zDelta > 0)
+		m_glRenderer.ZoomView(-zoomSensitivity); 
+	else
+		m_glRenderer.ZoomView(zoomSensitivity);
+	Invalidate();
+
+	return CView::OnMouseWheel(nFlags, zDelta, pt);
+}
+
+void CIND_19745View::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
+{
+	switch (nChar) {
+	case '1': 
+			m_glRenderer.RotateYellowPart(angle); 
+		break;
+	case '2':
+			m_glRenderer.RotateYellowPart(-angle); 
+		break;
+	}
+	Invalidate();
+	CView::OnKeyDown(nChar, nRepCnt, nFlags);
 }
