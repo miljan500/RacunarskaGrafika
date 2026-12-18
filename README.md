@@ -24,3 +24,9 @@ Sklopljena slagalica (**rezultat**):
 <br/><br/>
 <img width="517" height="612" alt="image" src="https://github.com/user-attachments/assets/674019dc-68e2-444b-9f2e-746fed24da68" />
 <br/>
+## Tehnologija 
+**OpenGL** (Open Graphics Library) je specifikacija za grafički API koja omogućava direktnu komunikaciju sa grafičkim hardverom i iscrtavanje 2D i 3D grafike. Pruža funkcionalnosti za definisanje geometrijskih oblika, boja, transformacija i prikazivanje trodimenzionalnih scena.
+## Lab4
+Projekat implementira iscrtavanje 3D geometrijskih tela (sfere, cilindra i kupe) korišćenjem OpenGL primitiva i sopstvenih funkcija. Kombinovanjem transformacija formira se **3D model molekula**, čiji se pojedinačni delovi povezuju hijerarhijski. Omogućena je interaktivna rotacija dela molekula oko žute veze pomoću tastera 1 i 2, kao i rotacija kamere oko modela.
+<img width="1794" height="738" alt="image" src="https://github.com/user-attachments/assets/c02fa807-c876-4585-b5bc-9ca9e4d5dad2" />
+
