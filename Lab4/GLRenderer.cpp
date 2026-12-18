@@ -16,11 +16,11 @@
 
 enum BallColor
 {
-	COLOR_RED = 1,
-	COLOR_CYAN = 2,
+	COLOR_GREEN = 1,
+	COLOR_PURPLE = 2,
 	COLOR_WHITE = 3,
 	COLOR_PINK = 4,
-	COLOR_BLUE = 6
+	COLOR_ORANGE = 5
 };
 
 struct BallPaletteEntry
@@ -33,17 +33,12 @@ struct BallPaletteEntry
 
 BallPaletteEntry BALL_PALETTE[nColors] =
 {
-	{ COLOR_RED,   0.90f, 0.20f, 0.20f },
-	{ COLOR_CYAN,  0.10f, 0.80f, 0.80f },
+	{ COLOR_GREEN,   0.2f, 0.75f, 0.3f },
+	{ COLOR_PURPLE,  0.6f, 0.3f, 0.85f },
 	{ COLOR_WHITE, 0.95f, 0.95f, 0.95f },
 	{ COLOR_PINK,  1.00f, 0.50f, 0.75f },
-	{ COLOR_BLUE,  0.20f, 0.40f, 0.95f }
+	{ COLOR_ORANGE,  1.00f, 0.55f, 0.1f }
 };
-
-#define COLOR_POT		0.00, 0.80, 0.00  
-#define COLOR_CACTUS	1.00, 0.60, 0.00  
-#define COLOR_JOINT		1.00, 1.00, 1.00
-#define COLOR_YELLOW	1.00, 1.00, 0.00  
 
 #define SINGLE 0
 #define CONE 1
@@ -174,7 +169,6 @@ void CIND_19745Renderer::DrawSphere(double r, int nSegAlpha, int nSegBeta)
 			double y = r * sin(radAlpha);
 			double z = r * cos(radAlpha) * sin(radBeta);
 
-			glNormal3d(x / r, y / r, z / r);
 			glVertex3d(x, y, z);
 
 			radBeta = ToRad(beta + betaStep);
@@ -183,7 +177,6 @@ void CIND_19745Renderer::DrawSphere(double r, int nSegAlpha, int nSegBeta)
 			y = r * sin(radAlpha);
 			z = r * cos(radAlpha) * sin(radBeta);
 
-			glNormal3d(x / r, y / r, z / r);
 			glVertex3d(x, y, z);
 		}
 		glEnd();
@@ -250,7 +243,6 @@ void CIND_19745Renderer::DrawCone(double h, double r, int nSeg)
 		for (double angle = 0; angle <= 360; angle += angleStep)
 		{
 			double rad = ToRad(angle);
-			glNormal3d(cos(rad), 0, sin(rad));
 			glVertex3d(r * cos(rad), 0, r * sin(rad));
 		}
 	}
@@ -345,79 +337,74 @@ void CIND_19745Renderer::DrawBond(double len, int type, bool yellow)
 
 void CIND_19745Renderer::DrawFigure(double angle)
 {
-	// K1 (0, 3.5, 0)
+	// k1
 	glPushMatrix();
-	glTranslated(0.0, 3.5, 0.0);
-	DrawBall(0.5, COLOR_RED); // K1
+	glTranslated(0.0, 3.0, 0.0);
+	DrawBall(0.5, COLOR_GREEN);
 
-	// --- K1 -> K2 -> K3 ---
+	// k2
 	glPushMatrix();
-	glRotated(90.0, 0.0, 1.0, 0.0);  
-	glRotated(60.0, 0.0, 0.0, 1.0);
-	DrawBond(1.5, SINGLE, false);
-	glTranslated(0.0, 1.5, 0.0);
-	DrawBall(0.3, COLOR_CYAN); // K2
-
-	// K2 -> K3
-	glPushMatrix();
-	glRotated(0.0, 0.0, 1.0, 0.0);
-	glRotated(60.0, 0.0, 0.0, 1.0);
-	DrawBond(1.0, CONE, false);
-	glTranslated(0.0, 1.0, 0.0);
-	DrawBall(0.25, COLOR_WHITE); // K3
-	glPopMatrix();
-
-	glPopMatrix();
-
-	// --- K1 -> K4 ---
-	glPushMatrix();
-	glRotated(180.0, 0.0, 1.0, 0.0);
 	glRotated(105.0, 0.0, 0.0, 1.0);
+	DrawBond(1.75, SINGLE, false);
+	glTranslated(0.0, 1.75, 0.0);
+	DrawBall(0.3, COLOR_PURPLE);
+
+	// k3
+	glPushMatrix();
+	glRotated(270.0, 0.0, 1.0, 0.0); 
+	glRotated(45.0, 0.0, 0.0, 1.0);
+	DrawBond(1.25, SINGLE, false);
+	glTranslated(0.0, 1.25, 0.0);
+	DrawBall(0.2, COLOR_WHITE);
+	glPopMatrix();
+
+	glPopMatrix();
+	
+	// k4
+	glPushMatrix();
+	glRotated(90.0, 0.0, 1.0, 0.0);
+	glRotated(90.0, 0.0, 0.0, 1.0);
 	glRotated(angle, 0.0, 1.0, 0.0);
 	DrawBond(1.75, SINGLE, true);
 	glTranslated(0.0, 1.75, 0.0);
-	DrawBall(0.25, COLOR_PINK); // K4
+	DrawBall(0.25, COLOR_PURPLE);
 
-	// K4 -> K5 -> K6
+	// k5
 	glPushMatrix();
-	glRotated(60.0, 0.0, 1.0, 0.0);
-	glRotated(50.0, 0.0, 0.0, 1.0);
-	DrawBond(1.25, SINGLE, false);
-	glTranslated(0.0, 1.25, 0.0);
-	DrawBall(0.2, COLOR_CYAN); // K5
-
-	// K5 -> K6
-	glPushMatrix();
-	glRotated(90.0, 0.0, 1.0, 0.0);
-	glRotated(30.0, 0.0, 0.0, 1.0);
-	DrawBond(1.25, SINGLE, false);
-	glTranslated(0.0, 1.25, 0.0);
-	DrawBall(0.3, COLOR_BLUE); // K6
-	glPopMatrix();
-
-	glPopMatrix();
-
-	// K4 -> K7
-	glPushMatrix();
-	glRotated(300.0, 0.0, 1.0, 0.0);
-	glRotated(80.0, 0.0, 0.0, 1.0);
-	DrawBond(1.25, SINGLE, false);
-	glTranslated(0.0, 1.25, 0.0);
-	DrawBall(0.3, COLOR_RED); // K7
-	glPopMatrix();
-
-	// K4 -> K8
-	glPushMatrix();
-	glRotated(180.0, 0.0, 1.0, 0.0);
-	glRotated(80.0, 0.0, 0.0, 1.0);
+	glRotated(240.0, 0.0, 1.0, 0.0);
+	glRotated(65.0, 0.0, 0.0, 1.0);
 	DrawBond(1.5, SINGLE, false);
 	glTranslated(0.0, 1.5, 0.0);
-	DrawBall(0.2, COLOR_WHITE); // K8
+	DrawBall(0.25, COLOR_PINK);
+
+	// k6
+	DrawBond(1.0, SINGLE, false);
+	glTranslated(0.0, 1.0, 0.0);
+	DrawBall(0.25, COLOR_ORANGE);
+
+	glPopMatrix();
+
+	// k7
+	glPushMatrix();
+	glRotated(80.0, 0.0, 0.0, 1.0);
+	DrawBond(1.0, SINGLE, false);
+	glTranslated(0.0, 1.0, 0.0);
+	DrawBall(0.25, COLOR_WHITE);
+	glPopMatrix();
+
+	// k8
+	glPushMatrix();
+	glRotated(120.0, 0.0, 1.0, 0.0);
+	glRotated(80.0, 0.0, 0.0, 1.0);
+	DrawBond(1.25, CONE, false);
+	glTranslated(0.0, 1.25, 0.0);
+	DrawBall(0.2, COLOR_PINK);
 	glPopMatrix();
 
 	glPopMatrix();
 
 	glPopMatrix();
+
 }
 
 void CIND_19745Renderer::RotateView(double dXY, double dXZ)
